@@ -27,7 +27,7 @@ st.set_page_config(
     page_title="RTI Mitra | RTI Assistant",
     page_icon="⚖️",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -107,6 +107,17 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
     background-color: var(--ivory);
     color: var(--ink);
     font-family: var(--sans);
+}
+
+/* Hide visible scrollbars while keeping normal scrolling enabled. */
+html, body, *, *::before, *::after {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+*::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
 }
 .stApp p, .stApp li, .stApp label { font-family: var(--sans); }
 [data-testid="stIconMaterial"], .material-icons, [class*="material-symbols"] {
@@ -258,16 +269,6 @@ div[data-testid="stTextInput"] input, div[data-baseweb="select"] > div { border-
 .pipe-label { font-weight: 700; color: var(--navy); font-size: 13.5px; }
 .pipe-val { color: var(--ink); font-size: 13.5px; overflow-wrap: anywhere; }
 
-/* ---------- Sidebar ---------- */
-[data-testid="stSidebar"] { background: #F3EEE2; border-right: 1px solid var(--line); }
-.cc-head {
-    background: linear-gradient(135deg, #14213D, #1C2E55); color: #FAF7F0; padding: 14px 16px;
-    border-radius: 12px; border-bottom: 3px solid var(--gold); margin-bottom: 12px;
-    font-family: var(--serif); font-size: 18px; font-weight: 700;
-}
-.pill { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; margin: 0 6px 6px 0; }
-.pill.ok { background: #E3F1EA; color: var(--green); border: 1px solid #B9D8C8; }
-.pill.bad { background: #F8E3E6; color: var(--maroon); border: 1px solid #E5B8C0; }
 
 /* ---------- Expanders ---------- */
 [data-testid="stExpander"] { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -293,6 +294,232 @@ div[data-testid="stTextInput"] input, div[data-baseweb="select"] > div { border-
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .prompt-card:hover, .k-card:hover, .stButton > button:hover { transform: none !important; }
 }
+
+/* ==================================================
+   RTI MITRA — FULL-WIDTH RESPONSIVE REDESIGN
+   ================================================== */
+:root {
+    --navy: #102344;
+    --maroon: #76263b;
+    --gold: #c9a45c;
+    --ivory: #fbf9f3;
+    --surface: #ffffff;
+    --ink: #202938;
+    --muted: #657084;
+    --line: #e7e1d4;
+}
+
+/* Use the available browser width instead of a narrow centered column. */
+[data-testid="stAppViewContainer"] > .main,
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+.block-container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+.block-container {
+    padding-top: clamp(1rem, 2.5vw, 2.2rem) !important;
+    padding-bottom: 5rem !important;
+    padding-left: clamp(1rem, 3.2vw, 3.75rem) !important;
+    padding-right: clamp(1rem, 3.2vw, 3.75rem) !important;
+    margin: 0 auto !important;
+}
+
+/* Larger, cleaner hero banner. */
+.hero {
+    width: 100%;
+    box-sizing: border-box;
+    padding: clamp(1.7rem, 3.5vw, 3.4rem) clamp(1.4rem, 3vw, 3rem);
+    border-radius: 22px;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 12px 32px rgba(16, 35, 68, .12);
+}
+.hero-title { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+.hero-sub { font-size: clamp(1.05rem, 1.8vw, 1.45rem); }
+.hero-tag { max-width: 900px; font-size: clamp(.95rem, 1.2vw, 1.08rem); }
+
+/* Navigation stretches across the page and wraps cleanly on smaller screens. */
+div[data-testid="stRadio"] { width: 100%; }
+div[data-testid="stRadio"] div[role="radiogroup"] {
+    display: flex;
+    width: 100%;
+    gap: .65rem;
+    padding: .35rem 0 1.1rem;
+}
+div[data-testid="stRadio"] label[data-baseweb="radio"] {
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: .65rem 1.15rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(16, 35, 68, .04);
+}
+
+/* Page sections and content cards use the full available width. */
+.sec-head { margin: 1.1rem 0 1.25rem; }
+.sec-head h2 { font-size: clamp(1.6rem, 2.3vw, 2.15rem); }
+.sec-head p { max-width: 1100px; }
+.prompt-card, .k-card, .ref-card, [data-testid="stChatMessage"] {
+    box-sizing: border-box;
+    width: 100%;
+}
+.prompt-card, .k-card {
+    padding: 1.25rem 1.4rem;
+    border-radius: 16px;
+}
+.prompt-card { min-height: 145px; }
+.k-card { min-height: 205px; }
+
+/* Chat transcript and composer expand with the page. */
+[data-testid="stChatMessage"] {
+    max-width: 100% !important;
+    padding: 1.1rem 1.35rem;
+    margin: .75rem 0;
+}
+[data-testid="stChatInput"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 20px rgba(16, 35, 68, .08);
+}
+[data-testid="stChatInput"] > div { width: 100% !important; }
+.user-bubble { max-width: min(78%, 1100px); }
+
+/* Consistent controls and comfortable reading width. */
+.stButton > button, .stDownloadButton > button { min-height: 46px; }
+[data-testid="stExpander"] { margin: .55rem 0; }
+.stMarkdown, [data-testid="stMarkdownContainer"] { overflow-wrap: anywhere; }
+.footer { width: 100%; box-sizing: border-box; }
+
+@media (min-width: 1500px) {
+    .hero { padding-top: 3.5rem; padding-bottom: 3rem; }
+    .sec-head { margin-top: 1.5rem; }
+    [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li { font-size: 1.02rem; }
+}
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] { gap: .45rem; }
+    div[data-testid="stRadio"] label[data-baseweb="radio"] { padding: .55rem .8rem; }
+    .user-bubble { max-width: 94%; }
+}
+@media (max-width: 600px) {
+    .hero { border-radius: 15px; padding: 1.5rem 1.1rem; }
+    .hero-title { font-size: 2rem; }
+    .hero-chakra { opacity: .12; }
+    div[data-testid="stRadio"] div[role="radiogroup"] { flex-direction: column; align-items: stretch; }
+    div[data-testid="stRadio"] label[data-baseweb="radio"] { width: 100%; }
+    .prompt-card, .k-card { min-height: 0; }
+}
+
+/* ---------- DISTINCTIVE RTI MITRA VISUAL IDENTITY ---------- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root {
+    --navy: #123C3A;
+    --maroon: #B65345;
+    --gold: #D5A45B;
+    --ivory: #F1F7F4;
+    --surface: #FFFFFF;
+    --ink: #172D2B;
+    --saffron: #E07A5F;
+    --green: #287A67;
+    --muted: #617773;
+    --line: #D8E7E0;
+    --serif: 'Manrope', 'Segoe UI', sans-serif;
+    --sans: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+}
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    background: radial-gradient(ellipse at 8% 0%, #E2F0E9 0%, transparent 36%),
+                linear-gradient(180deg, #F5F9F6 0%, #EDF4F0 100%) !important;
+    color: var(--ink) !important;
+}
+.stApp h1, .stApp h2, .stApp h3 { color: var(--navy) !important; }
+.hero {
+    background: linear-gradient(118deg, #103D3A 0%, #17665D 58%, #253F52 100%) !important;
+    border: 1px solid rgba(213,164,91,.55) !important;
+    border-bottom: 5px solid #E07A5F !important;
+    border-radius: 26px !important;
+    box-shadow: 0 18px 42px rgba(18,60,58,.17) !important;
+}
+.hero-title { color: #F5FBF7 !important; letter-spacing: -1.5px; }
+.hero-sub { color: #F0C98B !important; }
+.hero-tag { color: #E0F0E9 !important; }
+.hero-note { color: #BFD8CF !important; }
+.badge {
+    background: rgba(232,247,239,.12) !important;
+    border: 1px solid rgba(213,164,91,.72) !important;
+    color: #F7FBF8 !important;
+    backdrop-filter: blur(8px);
+}
+.sec-head h2, .pc-title, .ref-title, .ai-label, .footer-brand { color: #123C3A !important; }
+.sec-rule { background: linear-gradient(90deg, #E07A5F, #D5A45B) !important; height: 3px !important; }
+div[data-testid="stRadio"] label[data-baseweb="radio"] {
+    background: #FFFFFF !important;
+    border: 1px solid #D2E4DC !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(18,60,58,.05) !important;
+}
+div[data-testid="stRadio"] label[data-baseweb="radio"]:hover {
+    border-color: #E07A5F !important;
+    box-shadow: 0 5px 15px rgba(224,122,95,.12) !important;
+}
+div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
+    background: #17665D !important;
+    border-color: #17665D !important;
+    box-shadow: 0 5px 16px rgba(23,102,93,.2) !important;
+}
+.stButton > button, .stDownloadButton > button {
+    color: #17665D !important;
+    border: 1px solid #B8D3C8 !important;
+    background: #FFFFFF !important;
+    border-radius: 12px !important;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    color: #FFFFFF !important;
+    background: #17665D !important;
+    border-color: #17665D !important;
+    box-shadow: 0 7px 18px rgba(23,102,93,.18) !important;
+}
+.prompt-card, .k-card, .ref-card, [data-testid="stChatMessage"], [data-testid="stExpander"] {
+    background: rgba(255,255,255,.94) !important;
+    border-color: #D8E7E0 !important;
+    box-shadow: 0 7px 22px rgba(18,60,58,.055) !important;
+    border-radius: 17px !important;
+}
+.prompt-card, .k-card { border-top: 4px solid #E07A5F !important; }
+.prompt-card:hover, .k-card:hover {
+    border-color: #E07A5F !important;
+    box-shadow: 0 12px 26px rgba(18,60,58,.11) !important;
+}
+.k-card.navy { border-top-color: #17665D !important; }
+.k-card.maroon { border-top-color: #B65345 !important; }
+.k-card.saffron { border-top-color: #D5A45B !important; }
+.k-card.green { border-top-color: #83A95B !important; }
+.user-bubble {
+    background: linear-gradient(135deg, #17665D, #123C3A) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 16px rgba(18,60,58,.16) !important;
+}
+[data-testid="stChatMessage"] { border-left: 4px solid #E07A5F !important; }
+[data-testid="stChatInput"] {
+    border: 1.5px solid #B8D3C8 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 8px 24px rgba(18,60,58,.09) !important;
+}
+.mapping-box { background: #FFF3E9 !important; border-left-color: #E07A5F !important; }
+.passage { background: #F5FAF7 !important; border-color: #D8E7E0 !important; }
+.empty { background: #FFFFFF !important; border-color: #D5A45B !important; }
+.empty-ring { background: radial-gradient(circle, #E8F4ED 0%, #D7EAE0 100%) !important; border-color: #83A95B !important; }
+.ref-card.act { border-left-color: #17665D !important; }
+.ref-card.rule { border-left-color: #B65345 !important; }
+.ref-card.act .ref-tag { background: #17665D !important; }
+.ref-card.rule .ref-tag { background: #B65345 !important; }
+.pipe-ico { background: #17665D !important; border-color: #D5A45B !important; }
+.pipe-stage:not(:last-child)::after { background: linear-gradient(#D5A45B, rgba(213,164,91,.2)) !important; }
+.footer { border-top-color: #D5A45B !important; }
+
 </style>
 """,
     unsafe_allow_html=True,
@@ -312,9 +539,9 @@ def chakra_svg() -> str:
     )
     return (
         '<svg class="hero-chakra" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" '
-        'aria-hidden="true" fill="none" stroke="#C5A059" stroke-width="1.6">'
+        'aria-hidden="true" fill="none" stroke="#E07A5F" stroke-width="1.6">'
         '<circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38"/>'
-        f'<circle cx="50" cy="50" r="6" fill="#C5A059"/>{spokes}</svg>'
+        f'<circle cx="50" cy="50" r="6" fill="#E07A5F"/>{spokes}</svg>'
     )
 
 
@@ -341,8 +568,7 @@ NAV_CHAT = "💬 Ask RTI Mitra"
 NAV_LAWS = "📚 Explore RTI Laws"
 NAV_LOOKUP = "🔎 Section & Rule Explorer"
 NAV_ABOUT = "🏛️ About RTI"
-NAV_SETTINGS = "⚙️ Advanced Settings"
-NAV_ITEMS = [NAV_CHAT, NAV_LAWS, NAV_LOOKUP, NAV_ABOUT, NAV_SETTINGS]
+NAV_ITEMS = [NAV_CHAT, NAV_LAWS, NAV_LOOKUP, NAV_ABOUT]
 
 SETTING_DEFAULTS = {
     "act_filter": "Auto-detect",
@@ -382,11 +608,6 @@ def clear_chat():
     st.session_state.pending_question = None
 
 
-def reset_settings():
-    for k, v in SETTING_DEFAULTS.items():
-        st.session_state[k] = v
-
-
 def ask_question(question: str):
     """Callback used by suggestion cards: queue the question and open the chat."""
     st.session_state.pending_question = question
@@ -406,108 +627,29 @@ def pill(ok: bool, text: str) -> str:
 
 
 # ==================================================
-# 5. SIDEBAR CONFIGURATION (CONTROL CENTER)
+# 5. APPLICATION CONFIGURATION (NO SIDEBAR)
 # ==================================================
 
-with st.sidebar:
-    st.markdown('<div class="cc-head">⚙️ RTI Mitra Control Center</div>', unsafe_allow_html=True)
-    status_slot = st.empty()
+# Keep retrieval settings fixed for a simple citizen-facing interface.
+act_filter_option = "Auto-detect"
+use_query_rewriting = True
+fetch_k = 20
+rerank_top_n = 10
+final_k = 5
+lambda_mult = 0.6
+show_sources = True
 
-    with st.expander("🔑 API Configuration", expanded=True):
-        gemini_key = os.getenv("GEMINI_API_KEY", "")
+# Streamlit Cloud Secrets are checked first; local environment variables are fallback.
+gemini_key = os.getenv("GEMINI_API_KEY", "")
+try:
+    gemini_key = st.secrets.get("GEMINI_API_KEY", gemini_key) or gemini_key
+except Exception:
+    pass
 
-        if gemini_key:
-            st.success("✅ Gemini API Key Loaded")
-        else:
-            gemini_key = st.text_input("Enter Gemini API Key", type="password", key="gemini_key_input")
-
-        if gemini_key:
-            os.environ["GEMINI_API_KEY"] = gemini_key
-
-    with st.expander("🔎 Retrieval Configuration", expanded=False):
-        act_filter_option = st.selectbox(
-            "Metadata Filter (Act / Rules)",
-            options=[
-                "Auto-detect",
-                "All Documents",
-                "Right to Information Act, 2005",
-                "Right to Information Rules, 2012",
-            ],
-            key="act_filter",
-            help="Auto-detect filters by Act or Rules when explicitly mentioned in your question.",
-        )
-
-        fetch_k = st.slider(
-            "Hybrid Candidates (fetch_k)",
-            min_value=10,
-            max_value=40,
-            step=2,
-            key="fetch_k",
-            help="Number of initial candidates fetched via Dense + BM25 Hybrid search (RRF).",
-        )
-
-        rerank_top_n = st.slider(
-            "Cross-Encoder Rerank Top-N",
-            min_value=5,
-            max_value=20,
-            key="rerank_n",
-            help="Number of top candidates kept after Cross-Encoder reranking.",
-        )
-
-        final_k = st.slider(
-            "Final Chunks after MMR (k)",
-            min_value=2,
-            max_value=10,
-            key="final_k",
-            help="Final diverse chunks passed to Gemini after Maximal Marginal Relevance.",
-        )
-
-        lambda_mult = st.slider(
-            "MMR Diversity (lambda_mult)",
-            min_value=0.1,
-            max_value=1.0,
-            step=0.05,
-            key="lambda_mult",
-            help="Higher values favor relevance; lower values favor diversity.",
-        )
-
-    with st.expander("🧠 AI Processing Options", expanded=False):
-        use_query_rewriting = st.checkbox(
-            "Enable Query Rewriting",
-            key="use_rewrite",
-            help="Rewrites queries into standalone keyword-rich legal search queries using Gemini.",
-        )
-
-    with st.expander("📚 Source Preferences", expanded=False):
-        show_sources = st.checkbox(
-            "Show pipeline debug, quick-notes & sources",
-            key="show_sources",
-        )
-
-    with st.expander("💬 Conversation Management", expanded=False):
-        st.button(
-            "🗑️ Clear Chat History",
-            on_click=clear_chat,
-            use_container_width=True,
-            key="clear_side",
-        )
-
-    st.caption(
-        "Powered by all-MiniLM-L6-v2 + Qdrant/bm25 | ms-marco Cross-Encoder | MMR | Gemini 3.5 Flash-Lite"
-    )
-
-
-if not gemini_key:
-    status_slot.markdown(pill(False, "Gemini: key missing"), unsafe_allow_html=True)
-    st.warning("Please add GEMINI_API_KEY to your .rtienv file or enter it in the sidebar.")
-    with st.expander("🩺 Why is my key not detected?", expanded=True):
-        st.write("The app looked for your key file here (key values are never shown):")
-        for _line in ENV_DIAGNOSTIC:
-            st.code(_line, language=None)
-        st.caption(
-            "A file with 0 bytes means it was not saved. 'variables found: none' means the line "
-            "is not in the form GEMINI_API_KEY=your_key."
-        )
+if gemini_key:
+    os.environ["GEMINI_API_KEY"] = gemini_key
+else:
+    st.error("GEMINI_API_KEY is missing. Add it to Streamlit Cloud Secrets or your local environment.")
     st.stop()
 
 
@@ -614,12 +756,7 @@ def load_retrieval_models():
 
 try:
     vector_store, qdrant_client, embeddings, reranker = load_retrieval_models()
-    status_slot.markdown(
-        pill(True, "Gemini key loaded") + pill(True, "Hybrid Qdrant DB & Reranker loaded"),
-        unsafe_allow_html=True,
-    )
 except Exception as e:
-    status_slot.markdown(pill(False, "Retrieval stack error"), unsafe_allow_html=True)
     st.error(f"Initialization Error: {e}")
     st.stop()
 
@@ -1377,50 +1514,6 @@ def render_about_page() -> None:
 
 
 # ==================================================
-# 16. PAGE: ADVANCED SETTINGS
-# ==================================================
-
-def render_settings_page() -> None:
-    section_head(
-        "⚙️ Advanced Settings",
-        "Review the active retrieval configuration. Change values from the RTI Mitra Control Center in the sidebar.",
-    )
-
-    st.markdown(
-        pill(True, "Gemini key loaded") + pill(True, "Hybrid Qdrant DB & Reranker loaded"),
-        unsafe_allow_html=True,
-    )
-
-    st.markdown("#### Active configuration")
-    st.markdown(
-        "| Setting | Value |\n"
-        "|---|---|\n"
-        f"| Metadata filter | {act_filter_option} |\n"
-        f"| Query rewriting | {'On' if use_query_rewriting else 'Off'} |\n"
-        f"| Hybrid candidates (fetch_k) | {fetch_k} |\n"
-        f"| Cross-Encoder rerank top-N | {rerank_top_n} |\n"
-        f"| Final chunks after MMR (k) | {final_k} |\n"
-        f"| MMR diversity (lambda_mult) | {lambda_mult} |\n"
-        f"| Show debug, notes & sources | {'On' if show_sources else 'Off'} |"
-    )
-
-    st.markdown("#### System components")
-    st.markdown(
-        "| Component | Identifier |\n"
-        "|---|---|\n"
-        "| Dense embeddings | `sentence-transformers/all-MiniLM-L6-v2` |\n"
-        "| Sparse embeddings | `Qdrant/bm25` |\n"
-        "| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` |\n"
-        "| LLM | `google_genai:gemini-3.5-flash-lite` |\n"
-        f"| Qdrant collection | `{COLLECTION_NAME}` |\n"
-        f"| Database location | `{QDRANT_PATH.name}` |"
-    )
-
-    st.button("↩️ Reset retrieval settings to defaults", on_click=reset_settings, key="reset_settings")
-    st.caption("Your API key is never displayed.")
-
-
-# ==================================================
 # 17. NAVIGATION & PAGE ROUTING
 # ==================================================
 
@@ -1442,8 +1535,6 @@ elif current_page == NAV_LOOKUP:
     render_lookup_page()
 elif current_page == NAV_ABOUT:
     render_about_page()
-else:
-    render_settings_page()
 
 
 # ==================================================
